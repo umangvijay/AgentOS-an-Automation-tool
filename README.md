@@ -14,7 +14,7 @@ The same codebase runs in both places. One setting switches storage; Gemini foll
 
 | | Laptop | Google Cloud |
 | --- | --- | --- |
-| How | `python main.py` + `npm run dev` | Cloud Run (`docs/deploy-gcp.md`) |
+| How | `python main.py` with npm installed | Cloud Run (`docs/deploy-gcp.md`) |
 | Storage | `STORAGE_BACKEND=sqlite` | `STORAGE_BACKEND=firestore` |
 | Gemini | `GEMINI_API_KEY` (AI Studio) | Leave the key empty; Vertex uses `GOOGLE_CLOUD_PROJECT` + the Cloud Run service account |
 | Secrets | `.env` (gitignored) | Secret Manager |
@@ -138,20 +138,23 @@ Local stores: `data/agentos.db` (users, runs, tasks, MCP registry), vault cipher
 ## Quick start
 
 ```bash
-cd "AgenticOS(Google DEVPOST)"
+git clone https://github.com/umangvijay/AgentOS-an-Automation-tool.git
+cd AgentOS-an-Automation-tool
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
-cp .env.example .env   # set GEMINI_API_KEY
+test -f .env || cp .env.example .env
+# Set GEMINI_API_KEY in .env before starting the launcher.
 .venv/bin/python main.py
-cd frontend && npm install && npm run dev
 ```
+
+The [launcher](main.py) starts the API and the frontend when Node.js and npm are available. Keep the terminal open and use Ctrl+C to stop both services.
 
 - App: http://localhost:3000
 - API: http://127.0.0.1:8000
 - In-app docs: http://localhost:3000/docs
 
-Copy `.env.example` to `.env`. Set `GEMINI_API_KEY` for local. Do not commit `.env`. Cloud Run + Vertex + the $100 kill switch: [docs/deploy-gcp.md](docs/deploy-gcp.md).
+Set `GEMINI_API_KEY` for local. Do not commit `.env`. Cloud Run + Vertex + the $100 kill switch: [docs/deploy-gcp.md](docs/deploy-gcp.md).
 
 ## Docs
 
